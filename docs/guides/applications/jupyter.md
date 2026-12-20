@@ -274,7 +274,7 @@ Next direct your browser to [**http://localhost:9195**](http://localhost:9195). 
 
 The browser will open the Jupyter Notebook Session and you will see contents of the directory on klone. 
 
-![**Jupter notebook session page showing directory.**](/img/docs/jupyter-notebook/jupyter-notebook-files.png 'Files')
+![**Jupyter notebook session page showing directory.**](/img/docs/jupyter-notebook/jupyter-notebook-files.png 'Files')
 
 Your token for this session will also appear in the terminal window connected to the compute node. 
 

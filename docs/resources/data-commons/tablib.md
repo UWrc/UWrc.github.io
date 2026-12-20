@@ -10,7 +10,7 @@ Sponsoring groups are Ludwig Schmidt, Tim Althoff, and Pang Wei Koh. Student use
 
 # What is this?
 
-TablLib ([**paper**](https://arxiv.org/abs/2310.07875), [**blog**](https://www.approximatelabs.com/blog/tablib)) is a dataset consisting of 627M tables and 867B tokens of context. The data is extracted from the Common Crawl and public repositories on GitHub, and is extracted from web pages, Excel spreadsheets, CSV files, SQLite databases, and more. Beyond solely including tables themselves, TabLib also includes context from the surrounding content related to a table, such as filenames, source URLs, and text surrounding the table. This makes TabLib one of the largest and most diverse tabular datasets ever publically released.
+TablLib ([**paper**](https://arxiv.org/abs/2310.07875), [**blog**](https://www.approximatelabs.com/blog/tablib)) is a dataset consisting of 627M tables and 867B tokens of context. The data is extracted from the Common Crawl and public repositories on GitHub, and is extracted from web pages, Excel spreadsheets, CSV files, SQLite databases, and more. Beyond solely including tables themselves, TabLib also includes context from the surrounding content related to a table, such as filenames, source URLs, and text surrounding the table. This makes TabLib one of the largest and most diverse tabular datasets ever publicly released.
 
 Some more figures:
 

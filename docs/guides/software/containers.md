@@ -18,7 +18,7 @@ Have you ever found yourself saying:
 
 2. I'm trying to work on my local computer then move it to Hyak and resume without friction? How about you set up something and now want to share that *exact* compute environment with a collaborator (or vice-versa)?
 
-The answer to either (or both) of those things are containers! Software containers are a way to package everything you need into a file to send around and have it work exactly the same across environments. The most popular containerization format is [**Docker**](#docker) but that does require administrative access to run natively, so for shared platforms (e.g., HPC clusters like Hyak) an alternative called [**Apptainer**](#apptainer) was developed. Almost every Docker container can be seamlessly converted to Apptainer so they're effectively interchangable.
+The answer to either (or both) of those things are containers! Software containers are a way to package everything you need into a file to send around and have it work exactly the same across environments. The most popular containerization format is [**Docker**](#docker) but that does require administrative access to run natively, so for shared platforms (e.g., HPC clusters like Hyak) an alternative called [**Apptainer**](#apptainer) was developed. Almost every Docker container can be seamlessly converted to Apptainer so they're effectively interchangeable.
 
 What are the costs, trade offs, or downsides? You might imagine performance or that containerized applications run slower than native ones. This is not always true, in most instances they are near equivalent.
 
@@ -151,7 +151,7 @@ A bioinformatics focused set of Apptainer containers can be found at the Biocont
 
 ### Sylabs.io Cloud Library
 
-![Screenshot of Sylbas.io Cloud Library Page][sylabs]
+![Screenshot of Sylabs.io Cloud Library Page][sylabs]
 
 The largest collection of native Apptainer containers can be found at the [**Sylabs.io Cloud Container Library**](https://cloud.sylabs.io/library). This would be the ideal first place to look for containers built by others since it is maintained by the creators of Apptainer and provides the native container format.
 

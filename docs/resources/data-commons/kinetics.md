@@ -22,7 +22,7 @@ You can also use other libraries to read video frames. Popular ones include [**O
 from decord import VideoReader, cpu
 
 # load a single file of the dataset
-video_clip_path = "/<path>/<to>/<video_folder>/LABLE/IDX-start_time-end_time.mp4"
+video_clip_path = "/<path>/<to>/<video_folder>/LABEL/IDX-start_time-end_time.mp4"
 vr = VideoReader(file_path, num_threads=-1, ctx=cpu(0))
 
 ```

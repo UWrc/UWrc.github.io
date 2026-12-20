@@ -136,7 +136,7 @@ salloc --partition=gpu-h200-mig --qos=debug --gres=gpu:1 --time=00:30:00
 *Note*: If you don't specify `--partition` and `--qos`, the job will default to **`gpu-h200`** and **`normal`**.
 
 :::warning
-For GPU jobs, it is required to specify the number of GPUs you are requesting. A standard `salloc`/`sbatch` request without additional additional resource options will provide 1 CPU and no GPU:
+For GPU jobs, it is required to specify the number of GPUs you are requesting. A standard `salloc`/`sbatch` request without additional resource options will provide 1 CPU and no GPU:
 
 ```bash
 salloc --cpus-per-task=1 --mem=4G --time=01:00:00

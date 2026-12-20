@@ -39,7 +39,7 @@ Load the module
 ```js
 module load escience/alphafold-2.3.0
 ```
-Install dependancies and ensure the executable is available. You only need to do this once. __Make sure you have a python environment activated before running this command__, and activate the same environment before running the main program.
+Install dependencies and ensure the executable is available. You only need to do this once. __Make sure you have a python environment activated before running this command__, and activate the same environment before running the main program.
 ```js
 install_alphafold
 which run_alphafold # should not error

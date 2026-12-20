@@ -32,7 +32,7 @@ Your **Home directory** is intended only for:
 - Lightweight code
 :::
 * [**`/mmfs1/gscratch/group-name/` — Shared Group and Project Storage**](#group-or-lab-directories). Variable total capacity based on hardware holdings.
-* [**`/mmfs1/gscratch/scrubbed/` - Scrubbed Storage**](#scrubbed-storage) or free community storage for temporary, high-capacity workloads. Data stored in scrubbed locations will be automatically removed after 21 days of inactivity, so it should only be used for intermediate or reproducible data. User limit of 10TB, but amount is not guarenteed and may not be available. 
+* [**`/mmfs1/gscratch/scrubbed/` - Scrubbed Storage**](#scrubbed-storage) or free community storage for temporary, high-capacity workloads. Data stored in scrubbed locations will be automatically removed after 21 days of inactivity, so it should only be used for intermediate or reproducible data. User limit of 10TB, but amount is not guaranteed and may not be available. 
 
 ![Diagrammatic representation of the Klone filesystem directory tree. The root directory appears at the top and contains several subdirectories. A truncated view highlights the mmfs1 directory and selected subdirectories within it, including home for user home directories, sw for shared software and scripts, and gscratch for project and lab group storage. Some directories are shown in blue to indicate they are also accessible via symbolic links from shorter top-level paths.](/img/docs/filesystem_klone.jpg 'Klone filesystem')
 

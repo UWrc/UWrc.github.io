@@ -106,7 +106,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 Next, we can run Locator with the *Populus trichocarpa* dataset.
 
 :::warning
-If you haven't already, it is critical you complete the [**set up instructions**](https://hyak.uw.edu/docs/tutorials/slurm/advanced#tutorial-materials) to follow along.
+If you haven't already, it is critical you complete the [**set up instructions**](https://hyak.uw.edu/docs/tutorials/slurm-advanced/advanced#tutorial-materials) to follow along.
 :::
 
 First, let's take a look at the data.
