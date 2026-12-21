@@ -222,6 +222,45 @@ Column descriptions:
 squeue -u $USER
 ```
 
+### Checking Your Job's Estimated Start Time
+
+Add `--start` to see the scheduler's **current estimate** for when your job will begin and which node it is expected to run on:
+
+```bash
+squeue -u $USER --start
+```
+
+You can also check a specific job by ID:
+
+```bash
+squeue -j <JOBID> --start
+```
+
+Example output:
+
+```text
+JOBID PARTITION     NAME     USER ST          START_TIME  NODES SCHEDNODES           NODELIST(REASON)
+556041  gpu-h200 Multiome   pk2022 PD 2026-12-05T15:35:00      1 g006                 (Priority)
+```
+
+This tells you the job is pending (`PD`), scheduled to start on node `g006` on December 5th. The estimate updates dynamically as other jobs finish or new jobs arrive.
+
+To understand **why** your job hasn't started yet, you can investigate the target node and the queue ahead of you:
+
+```bash
+# See what jobs are currently running on the expected node
+squeue --nodelist=g006
+
+# See all pending jobs scheduled for that node, ranked by priority
+squeue --start | grep -i g006
+```
+
+This workflow helps you understand whether your job is waiting behind running jobs on a specific node, or behind higher-priority pending jobs in the queue.
+
+:::tip
+Start times are estimates — they can shift earlier or later as jobs complete, are cancelled, or new high-priority jobs arrive.
+:::
+
 If your job is in State "PD" for pending under the "ST" column, you can look at the "REASON" column to determine why your job is being held. Common reasons include:
 
 - `ReqNodeNotAvail`: Your job overlaps with a maintenance reservation. Run `scontrol show res` to view any reservations in place.
