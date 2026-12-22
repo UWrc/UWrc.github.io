@@ -14,13 +14,11 @@ Tillicum uses the **Slurm workload manager** for scheduling and running jobs. Wh
 :::important Tillicum Usage Rates
 ***GPU Hour*** = Elapsed Time x ***N*** GPU Units
 
-**Usage Rate: $0.90/GPU Hour** - Billing is monthly and handled as a subscription in UWIT's ITBill system.
+**Usage Rate: $1.23/GPU Hour** - Billing is monthly and handled as a subscription in UWIT's ITBill system.
 
 Every scheduled job on Tillicum is subject to the usage rate. For jobs on the `gpu-h200` partition, 1 GPU unit is 1 full H200 GPU with 141 GB GPU memory.
 
-For full-GPU H200 jobs:
-* Jobs are bound by a **maximum of ~200 GB system RAM and 8 CPUs per GPU**
-* ***If more system RAM or more CPUs are required, additional GPUs must be added***
+**CPU-only jobs** are also available on Tillicum for workloads that don't require a GPU. CPU-only jobs use a rate multiplier of **0.016**, which is approximately **$0.02 per CPU hour**. To run a CPU-only job, submit to the `cpu` partition without requesting any GPUs.
 :::
 
 ---
