@@ -55,7 +55,7 @@ On Tillicum, computing units are "GPU Hours" and are applied to all jobs schedul
 
 Every scheduled job on Tillicum is subject to the usage rate. For jobs on the `gpu-h200` partition, 1 GPU unit is 1 full H200 GPU with 141 GB GPU memory.
 
-**CPU-only jobs** are also available on Tillicum for workloads that don't require a GPU. CPU-only jobs use a rate multiplier of **0.016**, which is approximately **$0.02 per CPU hour**. To run a CPU-only job, submit to the `cpu` partition without requesting any GPUs.
+To run a **CPU-only job**, submit to the `gpu-h200` partition without requesting any GPUs. Starting December 26, 2026, CPU-only jobs use a rate multiplier of **0.016**, or approximately **$0.02 per allocated CPU hour** under normal QoS.
 :::
 
 Tillicum Processes ***not*** subject to charge: 

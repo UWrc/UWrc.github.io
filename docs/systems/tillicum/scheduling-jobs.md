@@ -14,11 +14,11 @@ Tillicum uses the **Slurm workload manager** for scheduling and running jobs. Wh
 :::important Tillicum Usage Rates
 ***GPU Hour*** = Elapsed Time x ***N*** GPU Units
 
-**Usage Rate: $1.23/GPU Hour** - Billing is monthly and handled as a subscription in UWIT's ITBill system.
+**Starting December 26, 2026**, the base rate increases from $0.90 to **$1.23 per billable GPU hour**. **CPU-only jobs** cost approximately **$0.02 per allocated CPU hour** under normal QoS (0.016 × the base rate). Billing is monthly through UWIT's ITBill system. The job end date determines the applicable rate.
 
-Every scheduled job on Tillicum is subject to the usage rate. For jobs on the `gpu-h200` partition, 1 GPU unit is 1 full H200 GPU with 141 GB GPU memory.
+Every scheduled job on Tillicum is subject to the usage rate. For jobs on the `gpu-h200` partition, 1 GPU unit is 1 full H200 GPU with 141 GB GPU memory. GPU charges use the partition and QoS multipliers below.
 
-**CPU-only jobs** are also available on Tillicum for workloads that don't require a GPU. CPU-only jobs use a rate multiplier of **0.016**, which is approximately **$0.02 per CPU hour**. To run a CPU-only job, submit to the `cpu` partition without requesting any GPUs.
+GPU jobs include 8 CPUs per full H200 equivalent, scaled by the partition multiplier (8 × 0.143 per MIG instance). The CPU rate applies to allocations above that allowance. The QoS multiplier applies to both CPU and GPU charges.
 :::
 
 ---
@@ -50,20 +50,23 @@ Workloads that depend on high-performance GPU peer-to-peer communication, such a
 ### Tillicum QoS
 
 Tillicum jobs are submitted under a "Quality-of-Service" or **QoS**, which defines limits like wall time, GPU/CPU count, and concurrent jobs.
-* All Tillicum gpu-h200 compute nodes have **8 GPUs (141 GB each)** and these are provisioned with 200 GB system RAM per GPU and 8 CPUs per GPU. gpu-h200-mig compute nodes have 56 MIG instances and these are provisioned with 30 GB system RAM and 1 CPU per GPU unit.
+* Each `gpu-h200` node has 8 H200 GPUs (141 GB each). Full-GPU jobs default to 1 CPU per GPU and can request up to 8 CPUs and 240G of system memory per GPU.
+* Each `gpu-h200-mig` node has 56 MIG instances. MIG jobs default to 1 CPU per task and can request up to 2 CPUs and 34G of system memory per instance.
+* On both partitions, the default and maximum system memory is **30 GB per allocated CPU**. Slurm rejects a job if its `--mem` request exceeds what its CPU allocation supports. Request more CPUs to cover the memory you need. GPU jobs must also stay within the per-GPU limits above.
 * QoS walltime limits apply to both `gpu-h200` and `gpu-h200-mig`.
 * GPU count and concurrent GPU limits are currently defined for full-GPU jobs on `gpu-h200`.
 
 ***We will constantly evaluate QoS limits based on user feedback.***
 
-| QoS             | Max Time   | Max TRES per Job  | Max Jobs Per User | Concurrent GPU Limit | Notes                           |
+| QoS             | Max Time   | Max TRES per Job  | Max Jobs Per User | Concurrent Limits    | Notes                           |
 | --------------- | ---------- | ----------------- | ----------------- | -------------------- | ------------------------------- |
 | **normal**      | 24 hours   | 16 GPUs, 128 CPUs | NA                | 48 GPUs, 384 CPUs    | Standard production work        |
 | **debug**       | 1 hour     | 1 GPU, 8 CPUs     | 1                 | 1 job                | Quick testing and setup         |
 | **interactive** | 8 hours    | 2 GPUs, 16 CPUs   | 2                 | 2 jobs               | Real-time work or debugging     |
+| **class**       | 4 hours    | 4 GPUs, 32 CPUs.  | 2                 | 4 GPUs, 32 CPUs; QoS cannot exceed 96 GPUs | Only for [coursework](#use-tillicum-for-teaching). |
 | **long**        | 7 days     | 16 GPUs, 128 CPUs | NA                | QoS cannot exceed 96 GPUs* | Long jobs                 |
 | **wide**        | 24 hours   | NA                | NA                | QoS cannot exceed 96 GPUs* | Distributed jobs          |
-| **urgent**      | 3 days     | 64 GPUs, 512 CPUs | NA                | QoS cannot exceed 96 GPUs* | Working under a strict deadline  |
+| **urgent**      | 3 days     | 64 GPUs, 512 CPUs | NA                | QoS cannot exceed 96 GPUs* | Working under a strict deadline |
 
 *These QoS levels use a shared GPU limit rather than per-user concurrent limits. Jobs running under these QoS levels collectively share a pool of GPUs, with a maximum of 96 GPUs and 768 CPUs in use at any time across all users.*
 
@@ -87,6 +90,10 @@ Urgent QoS requests will be evaluated individually based on demonstrated need, r
 > ***Billable GPU Hours*** = **2** x (Elapsed Time x *N* GPU Units x Partition Multiplier)
 
 :::
+
+### Access to class QoS - use Tillicum for teaching
+
+The `class` QoS supports coursework on Tillicum. Access is available through coordination with the course instructor. If your instructor has arranged access for your class, submit coursework jobs with `--qos=class`.
 
 ### Access to Special QoS's (Long, Wide, and Urgent)
 
@@ -116,7 +123,7 @@ There are two main ways to run work on Tillicum:
 Run a single-GPU debug test job on a full H200 GPU with the maximum allowable resources for the QoS:
 
 ```bash
-salloc --partition=gpu-h200 --qos=debug --gres=gpu:1 --cpus-per-task=8 --mem=200G --time=00:30:00
+salloc --partition=gpu-h200 --qos=debug --gres=gpu:1 --cpus-per-task=8 --mem=240G --time=00:30:00
 ```
 
 Run a normal QoS job with 2 full H200 GPUs:
@@ -134,7 +141,7 @@ salloc --partition=gpu-h200-mig --qos=debug --gres=gpu:1 --time=00:30:00
 *Note*: If you don't specify `--partition` and `--qos`, the job will default to **`gpu-h200`** and **`normal`**.
 
 :::warning
-For GPU jobs, it is required to specify the number of GPUs you are requesting. A standard `salloc`/`sbatch` request without additional additional resource options will provide 1 CPU and no GPU:
+Request GPUs explicitly (for example, `--gres=gpu:1`). The MIG partition requires at least one GPU. For CPU-only work, omit the GPU request on `gpu-h200`. CPU-only jobs are limited to 32 CPUs per node and GPU jobs receive higher scheduling priority.
 
 ```bash
 salloc --cpus-per-task=1 --mem=4G --time=01:00:00
@@ -302,15 +309,15 @@ salloc --partition=gpu-h200 --qos=normal --gres=gpu:1 --time=2:00:00
 
 ```text
 salloc: GPUs: 1
-salloc: CPUs: 1.0
-salloc: MEM: 195.3125 GB
+salloc: CPUs: 1
+salloc: MEM: 120.0 GB
 salloc: TIME: 2.00 hrs
 salloc: *COST: $1.80 (Est.)
-salloc: *NOTE: This is only an estimate based upon GPU hours requested.
-salloc: *NOTE: You can still cancel this job at no charge (i.e., scancel <JOB_ID>).
-salloc: Granted job allocation 73513
+salloc: *NOTE: This estimate uses requested CPUs, GPUs, and wall time.
+salloc: *NOTE: Cancel before the job starts to avoid charges (scancel <JOB_ID>).
+salloc: Granted job allocation 676281
 salloc: Waiting for resource configuration
-salloc: Nodes g018 are ready for job
+salloc: Nodes g006 are ready for job
 ```
 
 ### Monitoring Job Efficiency with `seff`
@@ -370,7 +377,7 @@ Running `hyakusage` with no arguments prints a usage report for the **current bi
 
 **Key features:**
 - Displays usage for all accounts you have access to.
-- Shows total jobs and costs per account for current billing cycle at the top of each account.
+- Shows current-cycle account totals and a per-user breakdown of jobs, excess CPU hours, billable GPU hours, and combined cost.
 - Shows usage and costs across QOS levels when filter is applied.
 - Shows active credits (e.g., remaining demo credits) with corresponding expiration dates.
 - Integrates user- and account-level budgets (if set) to show progress toward limits.
@@ -379,35 +386,35 @@ Running `hyakusage` with no arguments prints a usage report for the **current bi
 hyakusage
 ```
 
-**Example output from Aug 28, 2026:**
+**Example output from Dec 21, 2026:**
 
 ```text
   * Billing cycle starts on the 26th of each month.
   * Usage is counted by job END date.
-  * Costs are calculated by base rate x billable GPU hours,
-      where billable GPU hours = raw GPU hours x QOS multiplier x partition multiplier.
+  * Billable GPU hours = raw GPU hours x QOS multiplier x partition multiplier.
+  * Excess CPU hours are allocated CPU hours above the free GPU allowance.
+  * Costs include billable GPU hours and excess CPU hours weighted by CPU and QOS multipliers.
   * Costs are rounded to nearest cent.
 
 Usage Report for Account account1:
-Current Billing Cycle TOTAL Usage: 26.23 GPU hours, $23.61
-TOTAL Active Credits: $437.34
-  * $347.34 expiring on 2027-02-25
-  * $90.00 (no expiration)
-╭────────────────────────────────────────────────────╮
-│   Usage User Breakdown (2026-08-26 to 2026-08-28)  │
-├────────────────────────┬────────────┬──────────────┤
-│ USER                   │    JOBS    │  COST (USD)  │
-├────────────────────────┼────────────┼──────────────┤
-│ kcxie                  │         16 │        $3.69 │
-╰────────────────────────┴────────────┴──────────────╯
+Current Billing Cycle TOTAL Usage: 20.26 GPU hours, $14.90
+TOTAL Active Credits: $0.00
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                Usage User Breakdown (2026-11-26 to 2026-12-21)               │
+├────────────────┬──────────┬────────────────┬──────────────────┬──────────────┤
+│ USER           │   JOBS   │ EXCESS CPU HRS │ BILLABLE GPU HRS │  COST (USD)  │
+├────────────────┼──────────┼────────────────┼──────────────────┼──────────────┤
+│ user1          │       60 │           0.44 │            15.69 │       $14.12 │
+╰────────────────┴──────────┴────────────────┴──────────────────┴──────────────╯
+
 ╭──────────────────────────────────────────────────────────────────────────────╮
 │                             Budget Usage Summary                             │
 ├──────────────┬─────────────────────┬────────┬─────────┬────────────┬─────────┤
 │ USER         │  USED/BUDGET (USD)  │ USED % │   TYPE  │     END    │ ENFORCE │
 ├──────────────┼─────────────────────┼────────┼─────────┼────────────┼─────────┤
-│ user1        │       3.69 / 500.00 │     1% │   total │       none │    true │
+│ user1        │      97.20 / 500.00 │    19% │   total │       none │    true │
 ├──────────────┼─────────────────────┼────────┼─────────┼────────────┼─────────┤
-│ account1     │     23.61 / 1000.00 │     1% │ monthly │ 2026-09-25 │   false │
+│ account1     │     14.90 / 1000.00 │     1% │ monthly │ 2026-12-25 │   false │
 ╰──────────────┴─────────────────────┴────────┴─────────┴────────────┴─────────╯
 ```
 
@@ -430,6 +437,7 @@ Options:
   -e, -end       end date YYYY-MM-DD, inclusive (default: today)
   -a, -account   comma-separated list of accounts or "all" for all accessible accounts (default: all)
   -q, -qos       show QOS breakdown for comma-separated QOS values, or "all" for all QOS in selected accounts (default: no QOS breakdown)
+  -r, -partition show resource breakdown for comma-separated partitions, or "all" for all partitions (default: no resource breakdown)
   -p             print parsable CSV output for budget enforcement
   -h, -help      show this help message and exit
 
@@ -443,8 +451,8 @@ Notes:
 ### Examples
 
 ```bash
-# To audit all users' resource usage from your group with QOS breakdown
-hyakusage -u all -q all
+# To audit all users' resource usage from your group with QOS and partition breakdowns
+hyakusage -u all -q all -r all
 
 # To view resource usage for a given time period
 hyakusage -s 2025-10-15 -e 2025-10-25
