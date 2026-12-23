@@ -3,8 +3,6 @@ id: containers
 title: Containers
 ---
 
-[sylabs]: /img/docs/sylabs-cloud.png 'Sylabs Cloud'
-
 [docker-hub]: /img/docs/docker-hub.png 'Docker Hub'
 
 [ngc]: /img/docs/ngc-catalog.png 'NGC'
@@ -56,7 +54,7 @@ salloc -A mygroup -p compute -N 1 -n 2 --mem=10G --time=1:00:00
 module load apptainer
 ```
 
-3. Create a Apptainer definition file. Mine is below called `tools.def` to install the latest `curl` and `git` binaries from the Ubuntu repositories. Please see the Apptainer definition files [**reference page**](https://sylabs.io/guides/latest/user-guide/definition_files.html) for more advanced options.
+3. Create a Apptainer definition file. Mine is below called `tools.def` to install the latest `curl` and `git` binaries from the Ubuntu repositories. Please see the official [**Apptainer definition files reference page**](https://apptainer.org/docs/user/main/definition_files.html) for more advanced options.
 
 ```dockerfile
 Bootstrap: docker
@@ -71,7 +69,7 @@ From: ubuntu:16.04
 
     The `.def` definition file should either be A) executable or B) a relative path (e.g. `./tools.def` while in the same directory as the file) or an absolute path (e.g. `/full/path/to/tools.def`).
 
-    When using the `--fakeroot` option, build the container image in `/tmp`. This avoids [**a potential permission issue**](https://sylabs.io/guides/3.6/admin-guide/installation.html#fakeroot-sub-uid-gid-mapping) with our shared storage filesystem, GPFS.
+    When using the `--fakeroot` option, build the container image in `/tmp`. This avoids [**a potential permission issue**](https://apptainer.org/docs/admin/main/installation.html#fakeroot-feature) with our shared storage filesystem, GPFS.
 
 ```js
 apptainer build --fakeroot /tmp/tools.sif ./tools.def
@@ -149,13 +147,6 @@ The example above provides a Docker pull command for PyTorch but in this case yo
 ![Screenshot of Biocontainers.pro homepage][biocontainer]
 
 A bioinformatics focused set of Apptainer containers can be found at the Biocontainers.pro [**Biocontainers.pro**](https://biocontainers.pro/registry) registry. It is a collection of (convertible to Apptainer) Docker containers as well as native Apptainer containers.
-
-### Sylabs.io Cloud Library
-
-![Screenshot of Sylbas.io Cloud Library Page][sylabs]
-
-The largest collection of native Apptainer containers can be found at the [**Sylabs.io Cloud Container Library**](https://cloud.sylabs.io/library). This would be the ideal first place to look for containers built by others since it is maintained by the creators of Apptainer and provides the native container format.
-
 
 ### NGC API Keys
 
