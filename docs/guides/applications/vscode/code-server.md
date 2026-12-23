@@ -146,7 +146,7 @@ Extensions can be installed through the browser and will be stored in `~/.local/
 
 To end your session, find the three-lines icon Menu and select "Sign out of Code Server."
 
-![Page with arrow indicating to click on the top left to sign of of code server](/img/docs/vscode/vsc-signout.png 'Sign Out')
+![Page with arrow indicating to click on the top left to sign out of code server](/img/docs/vscode/vsc-signout.png 'Sign Out')
 
 And end the batch job with `scancel` and the JobID on `klone` like the following example.
 

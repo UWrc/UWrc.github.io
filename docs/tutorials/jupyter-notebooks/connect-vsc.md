@@ -151,7 +151,7 @@ Since we're already in the container, we can interact with `conda` right away:
 ![Activate conda](/img/docs/hyak101/python/VSCode-conda.png)
 
 #### Installing VSCode extensions remotely
-In this demonstration, we're going to run the the VS Code Jupyter extension,
+In this demonstration, we're going to run the VS Code Jupyter extension,
 which means we'll have to install the extensions on klone.
 When you browse the 'Extensions' tab, you should see an option to "Install in SSH: klone-container-rw":
 

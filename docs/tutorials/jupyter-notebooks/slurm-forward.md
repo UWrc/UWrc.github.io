@@ -52,7 +52,7 @@ We are not going to run this script right now, but when we do, it produces an ou
 ### Mac/Linux Users Only - Get Hostname with `set-hyak-node.sh`
 
 :::caution
-**These steps are to be performed on your local computer and are HIGHLY EXPERIMENTAL** Additionally, this script will likely only work for Mac/Linux users since it uses sed. For **Windows Users**, the the hostname for your running job should be manually added to the `~/.ssh/klone-node-config`. 
+**These steps are to be performed on your local computer and are HIGHLY EXPERIMENTAL** Additionally, this script will likely only work for Mac/Linux users since it uses sed. For **Windows Users**, the hostname for your running job should be manually added to the `~/.ssh/klone-node-config`. 
 
 #### For Windows Users: 
 Jump to demonstrations for how to manually set the host name: 

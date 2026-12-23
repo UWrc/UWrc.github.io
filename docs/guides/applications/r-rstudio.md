@@ -225,7 +225,7 @@ Remember to replace the word `UWNetID` in the paths below with YOUR username/UWN
 You will need to modify a few environment variables in `rstudio-server.job` related to `R`. Use `nano` or `vim` to edit the contents of `rstudio-server.job`:
 1. The `RSTUDIO_CWD` path, is your working directory, as if you were using the function `setwd()` within `R`. `rstudio-server.job` shows this as `/gscratch/scrubbed/UWNetID` ***You must change this line for this to work.*** We recommend setting this to the directory where you are storing your data for your intended project. Additionally, it might simplify matters if this is the folder where the container is located and downloaded to using the `apptainer pull` command above.
 2. Set your `RSTUDIO_SIF` variable, this is name of the container file. In this case, `rstudio_latest.sif`.
-3. (Optional) Set your `R_LIBS_USER` path, which in `rstudio-server.job` is `R_LIBS_USER=${RSTUDIO_CWD}/R` or `/gscratch/scrubbed/UWNetID/R` because `RSTUDIO_CWD="/gscratch/scrubbed/UWNetID"`, remember? Change these variables to fit your needs. That means for this Rstudio session my package libraries (when I use `install.packages()`) will be stored in `/gscratch/scrubbed/UWNetID/R`. In this case, I am matching this Rstudio session to my preferences set above in the [**user environment section.**](#user-environment) For your session, you might decide to designate a different directory for your R package libraries. Rememeber directories don't exist until you make them. 
+3. (Optional) Set your `R_LIBS_USER` path, which in `rstudio-server.job` is `R_LIBS_USER=${RSTUDIO_CWD}/R` or `/gscratch/scrubbed/UWNetID/R` because `RSTUDIO_CWD="/gscratch/scrubbed/UWNetID"`, remember? Change these variables to fit your needs. That means for this Rstudio session my package libraries (when I use `install.packages()`) will be stored in `/gscratch/scrubbed/UWNetID/R`. In this case, I am matching this Rstudio session to my preferences set above in the [**user environment section.**](#user-environment) For your session, you might decide to designate a different directory for your R package libraries. Remember directories don't exist until you make them. 
 
 Additionally, you might decide to modify the `sbatch` directives to adjust the resources to request for your Slurm Rstudio job. For example, fill in your specific partition if applicable (check your options with `hyakalloc`). Also set your job run limits, cores (i.e., `ntasks`), memory, etc.
 
@@ -339,7 +339,7 @@ Next, open a new browser window to <ins>**http://localhost:8787**</ins> and prov
 
 Once you log in you should see an environment similar to the below. Both your Home directory and gscratch folders will be mounted.
 
-![**rstudio console and enviornment**](/img/docs/rstudio-singularity.png 'rstudio')
+![**rstudio console and environment**](/img/docs/rstudio-singularity.png 'rstudio')
 
 
 #### Step 5: End your Session

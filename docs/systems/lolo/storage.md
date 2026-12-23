@@ -104,12 +104,12 @@ To add or delete users from your Lolo group, follow the following steps:
 1. Deleting users: Type the UW NetID(s) into the "Remove members" text field and click the "Do it" button. Deleted user(s) should disappear from the "Membership" section.
 1. It can take up to an 30 minutes for changes to be reflected on the Lolo system.
 
-If you need help removing data from your Lolo archives that you do not own (i.e., it is owned by a previous group member), please contact us by sending an e-mail to [**help@uw.edu**](help@uw.edu) with 'Lolo' as the first word in the subject and a brief description of your issue.
+If you need help removing data from your Lolo archives that you do not own (i.e., it is owned by a previous group member), please contact us by sending an e-mail to [**help@uw.edu**](mailto:help@uw.edu) with 'Lolo' as the first word in the subject and a brief description of your issue.
 
 ### Problems and Solutions
 
 #### Permission Denied
-If you receive a Permission Denied error when reading a file to which you have permission, this means the HSM software is having trouble reading your file from the primary tape copy and your file has to be restored from the secondary tape copy. An administrator has to perform this procedure, please contact us by sending an e-mail to [**help@uw.edu**](help@uw.edu) with 'Lolo' as the first word in the subject and a brief description of your issue.
+If you receive a Permission Denied error when reading a file to which you have permission, this means the HSM software is having trouble reading your file from the primary tape copy and your file has to be restored from the secondary tape copy. An administrator has to perform this procedure, please contact us by sending an e-mail to [**help@uw.edu**](mailto:help@uw.edu) with 'Lolo' as the first word in the subject and a brief description of your issue.
 
 #### Home Directory Quota
 Your personal home directory on Lolo is meant to store ssh keys, login scripts, and other basic account files. It is a common error to accidentally copy data to your home directory instead of to your dedicated storage under /archive/group-name. To prevent system problems and outages due to this mistake we have implemented quotas on home directories. You cannot store more than 50MB of data in your home directory.

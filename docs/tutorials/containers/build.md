@@ -289,7 +289,7 @@ INFO:    Creating SIF file...
 INFO:    Build complete: git-container.sif
 ```
 
-FInally, use `apptainer run` to execute the runscript and test the container. In this case, the runscript executes commands to print the versions of Curl and Git.
+Finally, use `apptainer run` to execute the runscript and test the container. In this case, the runscript executes commands to print the versions of Curl and Git.
 
 ```js
 apptainer run git-container.sif
