@@ -50,7 +50,7 @@ cd /mmfs1/sw/hyak101/basics/
 # you have just moved into the directory called basics under the directory at /sw/hyak101/
 ```
 
-Additionally, your new shell prompt will show your your new location in short form:
+Additionally, your new shell prompt will show your new location in short form:
 
 ```js
 [UWNetID@klone-login01 basics/]$

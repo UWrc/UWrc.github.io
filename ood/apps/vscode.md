@@ -2,7 +2,7 @@
 title: VS Code
 ---
 
-Visual Studio Code (VS Code) is a popular open-source code editor that supports a range of languages and extensions. We offer VS Code through [**code-server**](https://github.com/coder/code-server) as a tool for developing code on Hyak. Our OnDemand application allows users to connect to allocated compute nodes without a complicated [**ProxyJump**](https://hyak.uw.edu/docs/guides/applications/vscode) setup.
+Visual Studio Code (VS Code) is a popular open-source code editor that supports a range of languages and extensions. We offer VS Code through [**code-server**](https://github.com/coder/code-server) as a tool for developing code on Hyak. Our OnDemand application allows users to connect to allocated compute nodes without a complicated [**ProxyJump**](https://hyak.uw.edu/docs/guides/applications/vscode/overview) setup.
 
 ## Accessing VS Code
 

@@ -16,7 +16,7 @@ Have you ever found yourself saying:
 
 2. I'm trying to work on my local computer then move it to Hyak and resume without friction? How about you set up something and now want to share that *exact* compute environment with a collaborator (or vice-versa)?
 
-The answer to either (or both) of those things are containers! Software containers are a way to package everything you need into a file to send around and have it work exactly the same across environments. The most popular containerization format is [**Docker**](#docker) but that does require administrative access to run natively, so for shared platforms (e.g., HPC clusters like Hyak) an alternative called [**Apptainer**](#apptainer) was developed. Almost every Docker container can be seamlessly converted to Apptainer so they're effectively interchangable.
+The answer to either (or both) of those things are containers! Software containers are a way to package everything you need into a file to send around and have it work exactly the same across environments. The most popular containerization format is [**Docker**](#docker) but that does require administrative access to run natively, so for shared platforms (e.g., HPC clusters like Hyak) an alternative called [**Apptainer**](#apptainer) was developed. Almost every Docker container can be seamlessly converted to Apptainer so they're effectively interchangeable.
 
 What are the costs, trade offs, or downsides? You might imagine performance or that containerized applications run slower than native ones. This is not always true, in most instances they are near equivalent.
 
