@@ -262,7 +262,7 @@ When developing your `sbatch` script, you should set a maximum runtime for your 
 
 With `<net_id>` as your UW NetID and `<group_name>` as your Hyak group partition name, and `<job_id>` as an individual job ID:
 - [**`sinfo`**](https://slurm.schedmd.com/sinfo.html) is used to view information about `klone` nodes and partitions. Use `sinfo -p <group_name>` to view information about your group's partition or allocation. Use `sinfo -s` to see a list of all partitions.
-- [**`squeue`**](https://slurm.schedmd.com/squeue.html) is used to view information about jobs located in the scheduling queue. Use `squeue -p <group_name>` to view information about your group's nodes. Use `squeue -u <net_id>` to view your jobs.
+- [**`squeue`**](https://slurm.schedmd.com/squeue.html) is used to view information about jobs located in the scheduling queue. Use `squeue -p <group_name>` to view information about your group's nodes. Use `squeue -u <net_id>` to view your jobs. Use `squeue -u $USER --start` or `squeue -j <job_id> --start` to see the scheduler's estimated start time and expected node for a pending job.
 - [**`scancel`**](https://slurm.schedmd.com/scancel.html) is used to cancel jobs. Use `scancel <job_id>` to cancel a job with the given job ID, or use `scancel -u <net_id>` to cancel all of your jobs.
 - [**`sstat`**](https://slurm.schedmd.com/sstat.html) displays status information of a running job pertaining to CPU, Task, Node, Resident Set Size (RSS), and Virtual Memory (VM) statistics.
 - [**`sacct`**](https://slurm.schedmd.com/sacct.html) displays information about completed jobs.

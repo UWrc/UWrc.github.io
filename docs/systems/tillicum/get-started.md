@@ -51,11 +51,11 @@ On Tillicum, computing units are "GPU Hours" and are applied to all jobs schedul
 :::important Tillicum Usage Rates
 ***GPU Hour*** = Elapsed Time x ***N*** GPUs
 
-**Usage Rate: $0.90/GPU Hour** - Billing is monthly and handled as a subscription in UWIT's ITBill system. 
+**Usage Rate: $1.23/GPU Hour** - Billing is monthly and handled as a subscription in UWIT's ITBill system.
 
-Every scheduled job on Tillicum is subject to a the usage rate and requires at least 1 GPU (141GB RAM). 
-* Jobs are bound by a **maximum of ~200GB system RAM and 8 CPUs**
-* ***If more system RAM or more CPUs are required, additional GPUs must be added***
+Every scheduled job on Tillicum is subject to the usage rate. For jobs on the `gpu-h200` partition, 1 GPU unit is 1 full H200 GPU with 141 GB GPU memory.
+
+To run a **CPU-only job**, submit to the `gpu-h200` partition without requesting any GPUs. Starting December 26, 2026, CPU-only jobs use a rate multiplier of **0.016**, or approximately **$0.02 per allocated CPU hour** under normal QoS.
 :::
 
 Tillicum Processes ***not*** subject to charge: 

@@ -32,7 +32,7 @@ Your **Home directory** is intended only for:
 - Lightweight code
 :::
 * [**`/mmfs1/gscratch/group-name/` — Shared Group and Project Storage**](#group-or-lab-directories). Variable total capacity based on hardware holdings.
-* [**`/mmfs1/gscratch/scrubbed/` - Scrubbed Storage**](#scrubbed-storage) or free community storage for temporary, high-capacity workloads. Data stored in scrubbed locations will be automatically removed after 21 days of inactivity, so it should only be used for intermediate or reproducible data. User limit of 10TB, but amount is not guaranteed and may not be available. 
+* [**`/mmfs1/gscratch/scrubbed/` - Scrubbed Storage**](#scrubbed-storage) or free community storage for temporary, high-capacity workloads. Data stored in scrubbed locations will be automatically removed after 21 days of inactivity, so it should only be used for intermediate or reproducible data. User limit of 5TB, but amount is not guaranteed and may not be available. 
 
 ![Diagrammatic representation of the Klone filesystem directory tree. The root directory appears at the top and contains several subdirectories. A truncated view highlights the mmfs1 directory and selected subdirectories within it, including home for user home directories, sw for shared software and scripts, and gscratch for project and lab group storage. Some directories are shown in blue to indicate they are also accessible via symbolic links from shorter top-level paths.](/img/docs/filesystem_klone.jpg 'Klone filesystem')
 
@@ -113,7 +113,7 @@ Check group quotas and current use with the [**`hyakstorage`**](#checking-storag
 ### Scrubbed Storage
 
 - Free to use but files auto-deleted beyond 21 days.
-- 10TB individual quota, from a shared 100TB quota in total.
+- 5TB individual quota, from a shared 150TB quota in total.
 - Slower than `gscratch` lab directories.
 - No snapshots.
 
@@ -122,7 +122,7 @@ All users should leverage Scrubbed storage. The Scrubbed folder lives at `/gscra
 :::warning Key considerations for Scrubbed
 * **AUTO-DELETE:** Files not accessed for 3 weeks (i.e., 21 days) in Scrubbed will automatically be deleted. 
 >Attempting to circumvent the auto-delete policy violates our usage policy and is against the spirit of Scrubbed as a community resource.
-* **10TB INDIVIDUAL LIMIT**: The 10TB per-user limit is not guaranteed. Scrubbed is a shared space with 100TB total quota, and heavy use by a few users can affect accessibility for others. This is the main reason for the auto-delete policy.
+* **5TB INDIVIDUAL LIMIT**: The 5TB per-user limit is not guaranteed. Scrubbed is a shared space with 150TB total quota, and heavy use by a few users can affect accessibility for others. This is the main reason for the auto-delete policy.
 * **PRIVACY:** Writes to Scrubbed are public by default, it is the responsibility of the individual researcher to lock down anything they wish to use in Scrubbed.
 > Please note the Scrubbed permissions are ***completely open*** by default so use Linux group changes and modifications to restrict access as appropriate.
 :::
